@@ -1,0 +1,33 @@
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/nota_lonas"
+  to = "/nota_lonas.html"
+  status = 200
+
+[[redirects]]
+  from = "/nota_tazas"
+  to = "/nota_tazas.html"
+  status = 200
+
+[[redirects]]
+  from = "/nota_playeras"
+  to = "/nota_playeras.html"
+  status = 200
+
+[[redirects]]
+  from = "/nota_gorras"
+  to = "/nota_gorras.html"
+  status = 200
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

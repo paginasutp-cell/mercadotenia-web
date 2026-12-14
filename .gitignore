@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+.netlify/
+.vercel/
+node_modules/

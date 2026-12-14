@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota de Playeras - UTP</title>
+    <link rel="icon" type="image/png" href="img/logos/UTP.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="config.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f4;
+        }
+        header {
+            background-color: #006341; /* Verde UTP */
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        header img {
+            height: 56px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 4px 8px;
+        }
+        .btn-catalogo {
+            background-color: #A38A00; /* Dorado UTP */
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        .btn-catalogo:hover {
+            background-color: #8c7500;
+            color: white;
+        }
+        .card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: scale(1.01);
+        }
+        .input-icon {
+            position: relative;
+        }
+        .input-icon i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: gray;
+        }
+        .input-icon input {
+            padding-left: 2.2rem;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: block;
+        }
+        .form-control.is-invalid, .form-select.is-invalid {
+            border-color: #dc3545 !important;
+            padding-right: calc(1.5em + .75rem);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat;
+            background-position: right calc(.375em + .1875rem) center;
+            background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+        }
+        .btn-primary {
+            background-color: #A38A00; /* Dorado UTP */
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #8c7500;
+        }
+        .btn-success {
+            background-color: #006341; /* Verde UTP */
+            border: none;
+        }
+        .btn-success:hover {
+            background-color: #004d33;
+        }
+        .calculation-section {
+            background-color: #e0f2f7;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+        }
+        .input-container {
+            position: relative;
+        }
+        .clear-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            border: none;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: none;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(238, 90, 82, 0.3);
+            line-height: 1;
+            text-align: center;
+        }
+        .clear-btn:hover {
+            background: linear-gradient(135deg, #ff5252, #d32f2f);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 8px rgba(238, 90, 82, 0.4);
+        }
+        .clear-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        .input-container .form-control {
+            padding-right: 40px;
+        }
+        .modal-custom {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px;
+        }
+        .modal-content-custom {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #888;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .close-button-custom {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button-custom:hover,
+        .close-button-custom:focus {
+            color: black;
+            text-decoration: none;
+        }
+        .modal-message-custom {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .shirt-size-entry {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .shirt-size-entry .form-control, .shirt-size-entry .form-select {
+            flex-grow: 1;
+        }
+        .shirt-size-entry .btn-danger {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><img id="logoUtpDoc" src="img/logos/UTP.png" alt="Logo UTP"></a>
+        <h1 class="text-center flex-grow-1 m-0 fs-3">Solicitud de Playeras</h1>
+        <a class="btn-catalogo" href="index.html">Volver al Catálogo</a>
+    </header>
+
+    <div class="container my-5">
+        <div class="text-center mb-3">
+            <img id="logoLoboDoc" src="img/logos/LOBO.png" alt="Logo Lobo UTP" height="80">
+        </div>
+        <div class="card p-4">
+            <h4 class="mb-4 text-center">Formulario de pedido</h4>
+            <form id="formPlayeras" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="nombres" class="form-label">Nombres:</label>
+                        <div class="input-container">
+                            <input type="text" class="form-control" id="nombres" required>
+                            <button type="button" class="clear-btn" onclick="clearInput('nombres')">&times;</button>
+                        </div>
+                        <div class="error-message" id="errorNombres"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="apellidos" class="form-label">Apellidos:</label>
+                        <div class="input-container">
+                            <input type="text" class="form-control" id="apellidos" required>
+                            <button type="button" class="clear-btn" onclick="clearInput('apellidos')">&times;</button>
+                        </div>
+                        <div class="error-message" id="errorApellidos"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="telefono" class="form-label">Teléfono:</label>
+                        <div class="input-container">
+                            <input type="tel" class="form-control" id="telefono" required pattern="[0-9]{10,15}" title="Ingresa un número de teléfono válido (solo dígitos, entre 10 y 15)">
+                            <button type="button" class="clear-btn" onclick="clearInput('telefono')">&times;</button>
+                        </div>
+                        <div class="error-message" id="errorTelefono"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="tipoPersona" class="form-label">¿Eres alumno o personal?</label>
+                        <select class="form-select" id="tipoPersona" required onchange="mostrarOpciones()">
+                            <option value="">Selecciona</option>
+                            <option value="Alumno">Alumno</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                        <div class="error-message" id="errorTipoPersona"></div>
+                    </div>
+                    <div id="opcionesDinamicas" class="col-12 row g-3 m-0 p-0"></div>
+                </div>
+
+                <div class="calculation-section mt-4">
+                    <h5 class="text-center mb-3">Detalles de las Playeras y Cálculo de Precio</h5>
+                    <div id="shirtSizeEntries"></div>
+                    <div class="d-flex justify-content-center mt-3">
+                        <button type="button" class="btn btn-info text-white" onclick="agregarNuevaEntradaTalla()">
+                            <i class="fas fa-plus-circle"></i> Agregar Talla de Playera
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <h5 id="resultadoPrecio"></h5>
+                        <ul id="summaryPlayeras" class="list-unstyled mt-2"></ul>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary">Descargar Nota de Cobro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="validationModal" class="modal-custom">
+        <div class="modal-content-custom">
+            <span class="close-button-custom">&times;</span>
+            <p class="modal-message-custom" id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        const precioPorPlayera = (window.UTP_CONFIG && window.UTP_CONFIG.PRECIOS && window.UTP_CONFIG.PRECIOS.PLAYERA) || 150;
+        let entryCounter = 0;
+
+        function clearInput(inputId) {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.value = '';
+                input.focus();
+                toggleClearButton(input);
+                input.classList.remove('is-invalid');
+                const errorElement = document.getElementById('error' + inputId.charAt(0).toUpperCase() + inputId.slice(1));
+                if (errorElement) {
+                    errorElement.textContent = '';
+                }
+            }
+        }
+
+        function toggleClearButton(input) {
+            const el = typeof input === 'string' ? document.getElementById(input) : input;
+            if (!el) return;
+            const clearBtn = el.parentElement.querySelector('.clear-btn');
+            if (clearBtn) {
+                clearBtn.style.display = el.value.length > 0 ? 'block' : 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const textInputs = document.querySelectorAll('input[type="text"], input[type="tel"]');
+            textInputs.forEach(input => {
+                input.addEventListener('input', function() { toggleClearButton(this); });
+                input.addEventListener('blur', function() { if (this.value.length === 0) toggleClearButton(this); });
+                toggleClearButton(input);
+            });
+            agregarNuevaEntradaTalla();
+            mostrarOpciones();
+        });
+
+        function mostrarOpciones() {
+            const tipo = document.getElementById("tipoPersona").value;
+            const contenedor = document.getElementById("opcionesDinamicas");
+            contenedor.innerHTML = "";
+
+            document.getElementById('errorTipoPersona').textContent = '';
+            document.getElementById('tipoPersona').classList.remove('is-invalid');
+
+            if (tipo === "Alumno") {
+                contenedor.innerHTML = `
+                    <div class="col-md-6 mt-3">
+                        <label for="modalidad" class="form-label">Modalidad</label>
+                        <select class="form-select" id="modalidad" required>
+                            <option value="">Selecciona Modalidad</option>
+                            <option>TSU Escolarizado</option>
+                            <option>TSU Despresurizado</option>
+                            <option>Lic./Ing. Escolarizado</option>
+                            <option>Lic./Ing. Despresurizado</option>
+                        </select>
+                        <div class="error-message" id="errorModalidad"></div>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="cuatrimestre" class="form-label">Cuatrimestre</label>
+                        <select class="form-select" id="cuatrimestre" required>
+                            <option value="">Selecciona Cuatrimestre</option>
+                            ${Array.from({ length: 11 }, (_, i) => `<option>${i + 1}° CUATRIMESTRE</option>`).join('')}
+                        </select>
+                        <div class="error-message" id="errorCuatrimestre"></div>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="carrera" class="form-label">Carrera</label>
+                        <select class="form-select" id="carrera" required>
+                            <option value="">Selecciona Carrera</option>
+                            <option>Administración</option>
+                            <option>Minería</option>
+                            <option>Tecnologías</option>
+                            <option>Agricultura</option>
+                            <option>Industrial</option>
+                        </select>
+                        <div class="error-message" id="errorCarrera"></div>
+                    </div>
+                `;
+            } else if (tipo === "Personal") {
+                contenedor.innerHTML = `
+                    <div class="col-md-6 mt-3">
+                        <label for="area" class="form-label">Área</label>
+                        <select class="form-select" id="area" required onchange="mostrarCampoOtroArea()">
+                            <option value="">Selecciona Área</option>
+                            <option>Docente</option>
+                            <option>Dirección</option>
+                            <option>Subdirección Académica</option>
+                            <option>Vinculación</option>
+                            <option>Servicios Escolares</option>
+                            <option>Administración</option>
+                            <option>Mantenimiento</option>
+                            <option>Recursos Humanos</option>
+                            <option>Biblioteca</option>
+                            <option>Control Escolar</option>
+                            <option>Planeación</option>
+                            <option>Informática</option>
+                            <option>Laboratorios</option>
+                            <option>Tutorías</option>
+                            <option>Calidad</option>
+                            <option>Mercadotecnia</option>
+                            <option>Otros</option>
+                        </select>
+                        <div class="error-message" id="errorArea"></div>
+                    </div>
+                    <div class="col-md-6 mt-3" id="campoOtroArea" style="display: none;">
+                        <label for="otroArea" class="form-label">Escriba cuál</label>
+                        <div class="input-container">
+                            <input type="text" class="form-control" id="otroArea" placeholder="Especifica el área" oninput="toggleClearButton(this)">
+                            <button type="button" class="clear-btn" onclick="clearInput('otroArea')">&times;</button>
+                        </div>
+                        <div class="error-message" id="errorOtroArea"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function mostrarCampoOtroArea() {
+            const areaSelect = document.getElementById('area');
+            const campoOtroArea = document.getElementById('campoOtroArea');
+            if (areaSelect && campoOtroArea) {
+                if (areaSelect.value === 'Otros') {
+                    campoOtroArea.style.display = 'block';
+                    document.getElementById('otroArea').required = true;
+                } else {
+                    campoOtroArea.style.display = 'none';
+                    document.getElementById('otroArea').required = false;
+                    document.getElementById('otroArea').value = '';
+                    document.getElementById('errorOtroArea').textContent = '';
+                }
+            }
+        }
+
+        function agregarNuevaEntradaTalla(cantidad = 1, talla = '') {
+            const container = document.getElementById('shirtSizeEntries');
+            const newEntryDiv = document.createElement('div');
+            newEntryDiv.classList.add('shirt-size-entry', 'row', 'g-2', 'mb-2');
+            newEntryDiv.dataset.id = entryCounter;
+
+            newEntryDiv.innerHTML = `
+                <div class="col-md-4">
+                    <div class="input-icon">
+                        <i class="fas fa-sort-numeric-up"></i>
+                        <input type="number" class="form-control" value="${cantidad}" min="1" oninput="validarYCalcular()" placeholder="Cantidad" required>
+                    </div>
+                    <div class="error-message" id="errorCantidad_${entryCounter}"></div>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-select" onchange="validarYCalcular()" required>
+                        <option value="">Talla</option>
+                        <option value="XS" ${talla === 'XS' ? 'selected' : ''}>XS</option>
+                        <option value="S" ${talla === 'S' ? 'selected' : ''}>S</option>
+                        <option value="M" ${talla === 'M' ? 'selected' : ''}>M</option>
+                        <option value="L" ${talla === 'L' ? 'selected' : ''}>L</option>
+                        <option value="XL" ${talla === 'XL' ? 'selected' : ''}>XL</option>
+                        <option value="XXL" ${talla === 'XXL' ? 'selected' : ''}>XXL</option>
+                    </select>
+                    <div class="error-message" id="errorTalla_${entryCounter}"></div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                    <button type="button" class="btn btn-danger btn-sm" onclick="eliminarEntradaTalla(this)">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+            `;
+            container.appendChild(newEntryDiv);
+            entryCounter++;
+            validarYCalcular();
+        }
+
+        function eliminarEntradaTalla(button) {
+            button.closest('.shirt-size-entry').remove();
+            validarYCalcular();
+        }
+
+        function validarYCalcular() {
+            const entries = document.querySelectorAll('.shirt-size-entry');
+            let totalPlayeras = 0;
+            const playerasPorTalla = {};
+            let allEntriesValid = true;
+
+            entries.forEach(entry => {
+                const cantidadInput = entry.querySelector('input[type="number"]');
+                const tallaSelect = entry.querySelector('select');
+                const entryId = entry.dataset.id;
+
+                const errorCantidad = document.getElementById(`errorCantidad_${entryId}`);
+                const errorTalla = document.getElementById(`errorTalla_${entryId}`);
+
+                errorCantidad.textContent = '';
+                errorTalla.textContent = '';
+                cantidadInput.classList.remove('is-invalid');
+                tallaSelect.classList.remove('is-invalid');
+
+                const cantidad = parseInt(cantidadInput.value);
+                const talla = tallaSelect.value;
+
+                if (isNaN(cantidad) || cantidad <= 0) {
+                    errorCantidad.textContent = 'Cantidad inválida.';
+                    cantidadInput.classList.add('is-invalid');
+                    allEntriesValid = false;
+                }
+
+                if (talla === '') {
+                    errorTalla.textContent = 'Selecciona una talla.';
+                    tallaSelect.classList.add('is-invalid');
+                    allEntriesValid = false;
+                }
+
+                if (allEntriesValid && !isNaN(cantidad) && cantidad > 0 && talla !== '') {
+                    totalPlayeras += cantidad;
+                    playerasPorTalla[talla] = (playerasPorTalla[talla] || 0) + cantidad;
+                }
+            });
+
+            const resultado = document.getElementById("resultadoPrecio");
+            const summaryList = document.getElementById("summaryPlayeras");
+            summaryList.innerHTML = '';
+
+            if (totalPlayeras === 0 || !allEntriesValid) {
+                resultado.textContent = "Total a pagar: $0.00 MXN";
+                summaryList.innerHTML = '<li class="text-danger">Asegúrate de agregar al menos una playera con cantidad y talla válidas.</li>';
+                return;
+            }
+
+            const totalPagar = totalPlayeras * precioPorPlayera;
+            resultado.textContent = `Total a pagar: $${totalPagar.toFixed(2)} MXN`;
+
+            for (const talla in playerasPorTalla) {
+                const li = document.createElement('li');
+                li.textContent = `${playerasPorTalla[talla]} playeras Talla ${talla}`;
+                summaryList.appendChild(li);
+            }
+        }
+
+        const formPlayeras = document.getElementById('formPlayeras');
+        const validationModal = document.getElementById('validationModal');
+        const closeButtonCustom = document.querySelector('.close-button-custom');
+        const modalMessage = document.getElementById('modalMessage');
+
+        function showValidationModal(message) {
+            modalMessage.innerHTML = message;
+            validationModal.style.display = 'flex';
+        }
+
+        closeButtonCustom.addEventListener('click', function() {
+            validationModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === validationModal) {
+                validationModal.style.display = 'none';
+            }
+        });
+
+        formPlayeras.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            let allFieldsValid = true;
+            let messages = [];
+
+            const nombresInput = document.getElementById('nombres');
+            if (nombresInput.value.trim() === '') {
+                nombresInput.classList.add('is-invalid');
+                document.getElementById('errorNombres').textContent = 'Los nombres son obligatorios.';
+                messages.push('El campo "Nombres" es obligatorio.');
+                allFieldsValid = false;
+            }
+
+            const apellidosInput = document.getElementById('apellidos');
+            if (apellidosInput.value.trim() === '') {
+                apellidosInput.classList.add('is-invalid');
+                document.getElementById('errorApellidos').textContent = 'Los apellidos son obligatorios.';
+                messages.push('El campo "Apellidos" es obligatorio.');
+                allFieldsValid = false;
+            }
+
+            const telefonoInput = document.getElementById('telefono');
+            if (telefonoInput.value.trim() === '') {
+                telefonoInput.classList.add('is-invalid');
+                document.getElementById('errorTelefono').textContent = 'El teléfono es obligatorio.';
+                messages.push('El campo "Teléfono" es obligatorio.');
+                allFieldsValid = false;
+            } else if (!/^[0-9]{10,15}$/.test(telefonoInput.value.trim())) {
+                telefonoInput.classList.add('is-invalid');
+                document.getElementById('errorTelefono').textContent = 'Formato de teléfono no válido.';
+                messages.push('Por favor, ingresa un número de teléfono válido (solo dígitos, entre 10 y 15).');
+                allFieldsValid = false;
+            }
+
+            const tipoPersonaSelect = document.getElementById('tipoPersona');
+            if (tipoPersonaSelect.value === '') {
+                tipoPersonaSelect.classList.add('is-invalid');
+                document.getElementById('errorTipoPersona').textContent = 'Debes seleccionar un tipo de persona.';
+                messages.push('Debes seleccionar si eres "Alumno" o "Personal".');
+                allFieldsValid = false;
+            } else if (tipoPersonaSelect.value === 'Alumno') {
+                const modalidadSelect = document.getElementById('modalidad');
+                const cuatrimestreSelect = document.getElementById('cuatrimestre');
+                const carreraSelect = document.getElementById('carrera');
+
+                if (modalidadSelect && modalidadSelect.value === '') {
+                    modalidadSelect.classList.add('is-invalid');
+                    document.getElementById('errorModalidad').textContent = 'La modalidad es obligatoria.';
+                    messages.push('Debes seleccionar la "Modalidad".');
+                    allFieldsValid = false;
+                }
+                if (cuatrimestreSelect && cuatrimestreSelect.value === '') {
+                    cuatrimestreSelect.classList.add('is-invalid');
+                    document.getElementById('errorCuatrimestre').textContent = 'El cuatrimestre es obligatorio.';
+                    messages.push('Debes seleccionar el "Cuatrimestre".');
+                    allFieldsValid = false;
+                }
+                if (carreraSelect && carreraSelect.value === '') {
+                    carreraSelect.classList.add('is-invalid');
+                    document.getElementById('errorCarrera').textContent = 'La carrera es obligatoria.';
+                    messages.push('Debes seleccionar la "Carrera".');
+                    allFieldsValid = false;
+                }
+            } else if (tipoPersonaSelect.value === 'Personal') {
+                const areaSelect = document.getElementById('area');
+                if (areaSelect && areaSelect.value === '') {
+                    areaSelect.classList.add('is-invalid');
+                    document.getElementById('errorArea').textContent = 'El área es obligatoria.';
+                    messages.push('Debes seleccionar el "Área".');
+                    allFieldsValid = false;
+                } else if (areaSelect && areaSelect.value === 'Otros') {
+                    const otroAreaInput = document.getElementById('otroArea');
+                    if (otroAreaInput && otroAreaInput.value.trim() === '') {
+                        otroAreaInput.classList.add('is-invalid');
+                        document.getElementById('errorOtroArea').textContent = 'Debes especificar el área.';
+                        messages.push('Debes especificar cuál es el área.');
+                        allFieldsValid = false;
+                    }
+                }
+            }
+
+            const entries = document.querySelectorAll('.shirt-size-entry');
+            if (entries.length === 0) {
+                messages.push('Debes agregar al menos una entrada de playera (cantidad y talla).');
+                allFieldsValid = false;
+            } else {
+                entries.forEach(entry => {
+                    const cantidadInput = entry.querySelector('input[type="number"]');
+                    const tallaSelect = entry.querySelector('select');
+                    const entryId = entry.dataset.id;
+
+                    const cantidad = parseInt(cantidadInput.value);
+                    const talla = tallaSelect.value;
+
+                    if (isNaN(cantidad) || cantidad <= 0) {
+                        cantidadInput.classList.add('is-invalid');
+                        document.getElementById(`errorCantidad_${entryId}`).textContent = 'Cantidad inválida.';
+                        messages.push('La cantidad para una playera es inválida.');
+                        allFieldsValid = false;
+                    }
+                    if (talla === '') {
+                        tallaSelect.classList.add('is-invalid');
+                        document.getElementById(`errorTalla_${entryId}`).textContent = 'Selecciona una talla.';
+                        messages.push('La talla para una playera es obligatoria.');
+                        allFieldsValid = false;
+                    }
+                });
+            }
+
+            validarYCalcular();
+            const resultadoPrecio = document.getElementById('resultadoPrecio').textContent;
+            if (resultadoPrecio.includes("$0.00") || document.getElementById("summaryPlayeras").innerHTML.includes("text-danger")) {
+                messages.push('Asegúrate de que todas las entradas de playeras tengan cantidades y tallas válidas.');
+                allFieldsValid = false;
+            }
+
+            if (!allFieldsValid) {
+                showValidationModal('Por favor, completa los siguientes campos:<br><br>' + messages.join('<br>'));
+            } else {
+                generarPDF();
+            }
+        });
+
+        function generarNumeroFolio() {
+            const now = new Date();
+            const year = now.getFullYear().toString().slice(-2);
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const day = now.getDate().toString().padStart(2, '0');
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const milliseconds = now.getMilliseconds().toString().padStart(3, '0');
+            return `UTP-${year}${month}${day}-${hours}${minutes}${seconds}-${milliseconds}`;
+        }
+
+        function agregarLogosPDF(doc) {
+            const imgUtpEl = document.getElementById("logoUtpDoc");
+            const imgLoboEl = document.getElementById("logoLoboDoc");
+            const pageW = doc.internal.pageSize.getWidth();
+            try {
+                if (imgUtpEl && imgUtpEl.complete && imgUtpEl.naturalWidth > 0) {
+                    doc.addImage(imgUtpEl, "PNG", pageW - 45, 25, 30, 18);
+                } else {
+                    doc.addImage("img/logos/UTP.png", "PNG", pageW - 45, 25, 30, 18);
+                }
+                if (imgLoboEl && imgLoboEl.complete && imgLoboEl.naturalWidth > 0) {
+                    doc.addImage(imgLoboEl, "PNG", pageW - 38, 46, 16, 27);
+                } else {
+                    doc.addImage("img/logos/LOBO.png", "PNG", pageW - 38, 46, 16, 27);
+                }
+            } catch (e) {
+                console.error("Error al añadir imágenes al PDF:", e);
+            }
+        }
+
+        function generarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            const nombres = document.getElementById("nombres").value.trim();
+            const apellidos = document.getElementById("apellidos").value.trim();
+            const nombreCompleto = `${nombres} ${apellidos}`;
+            const telefono = document.getElementById("telefono").value.trim();
+            const tipo = document.getElementById("tipoPersona").value;
+
+            const entries = document.querySelectorAll('.shirt-size-entry');
+            let totalPlayeras = 0;
+            const playerasPorTallaPDF = {};
+
+            entries.forEach(entry => {
+                const cantidad = parseInt(entry.querySelector('input[type="number"]').value);
+                const talla = entry.querySelector('select.form-select').value;
+                if (!isNaN(cantidad) && cantidad > 0 && talla !== '') {
+                    totalPlayeras += cantidad;
+                    playerasPorTallaPDF[talla] = (playerasPorTallaPDF[talla] || 0) + cantidad;
+                }
+            });
+
+            const totalPagar = totalPlayeras * precioPorPlayera;
+            const folio = generarNumeroFolio();
+
+            let detallesExtra = "";
+            if (tipo === "Alumno") {
+                const modalidad = document.getElementById("modalidad") ? document.getElementById("modalidad").value : 'N/A';
+                const cuatrimestre = document.getElementById("cuatrimestre") ? document.getElementById("cuatrimestre").value : 'N/A';
+                const carrera = document.getElementById("carrera") ? document.getElementById("carrera").value : 'N/A';
+                detallesExtra = `Modalidad: ${modalidad}\nCuatrimestre: ${cuatrimestre}\nCarrera: ${carrera}`;
+            } else if (tipo === "Personal") {
+                const area = document.getElementById("area") ? document.getElementById("area").value : 'N/A';
+                let areaTexto = area;
+                if (area === "Otros") {
+                    const otroArea = document.getElementById("otroArea") ? document.getElementById("otroArea").value : '';
+                    if (otroArea.trim() !== '') {
+                        areaTexto = `Otros: ${otroArea.trim()}`;
+                    }
+                }
+                detallesExtra = `Área: ${areaTexto}`;
+            }
+
+            doc.setFillColor(0, 99, 65);
+            doc.rect(0, 0, doc.internal.pageSize.getWidth(), 20, 'F');
+
+            doc.setFontSize(14);
+            doc.setTextColor(255, 255, 255);
+            doc.text("UNIVERSIDAD TECNOLÓGICA DE PARRAL", 10, 12);
+            doc.setFontSize(12);
+            doc.text("NOTA DE COBRO DE PLAYERAS", doc.internal.pageSize.getWidth() - 15, 12, { align: "right" });
+
+            doc.setDrawColor(128, 128, 128);
+            doc.setLineWidth(0.5);
+            doc.line(0, 20, doc.internal.pageSize.getWidth(), 20);
+
+            agregarLogosPDF(doc);
+
+            doc.setTextColor(0, 0, 0);
+            let yOffset = 30;
+
+            doc.setFontSize(12);
+            doc.text(`Folio: ${folio}`, 20, yOffset);
+            doc.text(`Fecha: ${new Date().toLocaleDateString('es-ES')}`, 112, yOffset);
+            yOffset += 10;
+
+            doc.setFontSize(12);
+            doc.text(`Nombre Completo: ${nombreCompleto}`, 20, yOffset);
+            yOffset += 8;
+            doc.text(`Teléfono: ${telefono}`, 20, yOffset);
+            yOffset += 8;
+            doc.text(`Tipo de Solicitante: ${tipo}`, 20, yOffset);
+            yOffset += 8;
+
+            if (detallesExtra) {
+                const lines = doc.splitTextToSize(detallesExtra, 140);
+                lines.forEach(line => {
+                    doc.text(line, 20, yOffset);
+                    yOffset += 8;
+                });
+            }
+            yOffset += 7;
+
+            doc.setFontSize(13);
+            doc.text("Detalles de las Playeras:", 20, yOffset);
+            yOffset += 9;
+            doc.setFontSize(12);
+
+            for (const talla in playerasPorTallaPDF) {
+                doc.text(`${playerasPorTallaPDF[talla]} playeras Talla ${talla} ($${precioPorPlayera.toFixed(2)} c/u)`, 25, yOffset);
+                yOffset += 8;
+                if (yOffset > doc.internal.pageSize.getHeight() - 50) {
+                    doc.addPage();
+                    yOffset = 30;
+                    doc.setFillColor(0, 99, 65);
+                    doc.rect(0, 0, doc.internal.pageSize.getWidth(), 20, 'F');
+                    doc.setFontSize(14);
+                    doc.setTextColor(255, 255, 255);
+                    doc.text("UNIVERSIDAD TECNOLÓGICA DE PARRAL", 10, 12);
+                    doc.setFontSize(12);
+                    doc.text("NOTA DE COBRO DE PLAYERAS (Cont.)", doc.internal.pageSize.getWidth() - 15, 12, { align: "right" });
+                    doc.setDrawColor(128, 128, 128);
+                    doc.setLineWidth(0.5);
+                    doc.line(0, 20, doc.internal.pageSize.getWidth(), 20);
+                    doc.setTextColor(0, 0, 0);
+                }
+            }
+
+            yOffset += 10;
+            doc.setFontSize(14);
+            doc.text(`Número Total de Playeras: ${totalPlayeras}`, 20, yOffset);
+            yOffset += 10;
+            doc.setFontSize(16);
+            doc.setTextColor(0, 99, 65);
+            doc.text(`TOTAL A PAGAR: $${totalPagar.toFixed(2)} MXN`, 20, yOffset);
+            doc.setTextColor(0, 0, 0);
+
+            yOffset = Math.max(yOffset + 25, doc.internal.pageSize.getHeight() - 55);
+
+            doc.setFontSize(10);
+            doc.text("_____________________________", 20, yOffset);
+            doc.text("Firma del Solicitante", 20, yOffset + 6);
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            doc.text("_____________________________", pageWidth - 85, yOffset);
+            doc.text("Firma del Autorizado", pageWidth - 75, yOffset + 6);
+
+            doc.save(`NotaDeCobro_Playeras_${nombreCompleto.replace(/\s/g, '')}_${folio}.pdf`);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

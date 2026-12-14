@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo UTP - Laboratorio de Mercadotecnia</title>
+  <link rel="icon" type="image/png" href="img/logos/UTP.png">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="chatbot-styles.css?v=3">
+  <link rel="stylesheet" href="ar-styles.css?v=2">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- SDK de Facebook -->
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous"
+          src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v23.0">
+  </script>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html"><img src="img/logos/UTP.png" alt="UTP Logo" class="logo"></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Inicio</a>
+        <a href="#como-pedir">¿Cómo pedir?</a>
+        <a href="#seccion-lonas">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#footer-utp">Contacto</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <div class="theme-toggle-inner">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+          </div>
+        </button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menú">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <div class="slider-container">
+    <div class="slider-images">
+      <div class="slider-item">
+        <img src="img/Slider/img1.jpeg" alt="Bienvenida al Laboratorio">
+        <div class="slider-text">
+          <h3>Bienvenidos al Laboratorio de Mercadotecnia</h3>
+          <p>Somos el área creativa de la UTP encargada de diseñar y producir materiales gráficos y promocionales para la comunidad universitaria. Desde lonas hasta artículos personalizados, estamos aquí para dar vida a tus ideas con calidad y estilo institucional.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img2.jpeg" alt="Lonas">
+        <div class="slider-text">
+          <h3>Lonas Institucionales y Personalizadas</h3>
+          <p>Ofrecemos lonas de alta calidad para eventos, presentaciones, campañas y celebraciones. Puedes solicitarlas con diseño institucional o personalizado, con cotización clara y formato descargable para pago en caja.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img3.jpeg" alt="Promocionales">
+        <div class="slider-text">
+          <h3>Artículos Promocionales y Personalizados</h3>
+          <p>Diseñamos y producimos termos, tazas, playeras, stickers y más. Ideales para eventos escolares, reconocimientos o como regalos con identidad UTP. Puedes traer tu propio diseño o pedirnos uno totalmente personalizado.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img4.jpeg" alt="Diseño Institucional">
+        <div class="slider-text">
+          <h3>Servicios de Diseño Institucional</h3>
+          <p>Diseñamos materiales gráficos para carreras, áreas administrativas y eventos internos. Desde posters hasta papelería oficial, cuidamos cada detalle para mantener la imagen visual coherente y profesional de la UTP.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img5.jpeg" alt="Personalización">
+        <div class="slider-text">
+          <h3>Personalización con Identidad UTP</h3>
+          <p>¿Eres alumno o personal? Te ayudamos a personalizar productos con tu nombre, grupo, carrera o área. Conservamos los colores y logotipos oficiales para que representes con orgullo a tu universidad.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img6.jpeg" alt="Eventos">
+        <div class="slider-text">
+          <h3>Apoyo a Eventos y Proyectos Académicos</h3>
+          <p>Apoyamos ferias, conferencias, actividades culturales y académicas con el diseño y producción de materiales promocionales. Consulta con nosotros para impulsar tu próximo evento con impacto visual.</p>
+        </div>
+      </div>
+      <div class="slider-item">
+        <img src="img/Slider/img7.jpeg" alt="Capacitación">
+        <div class="slider-text">
+          <h3>Atención Personalizada y Profesional</h3>
+          <p>Recibe asesoría en cada paso de tu pedido: desde cotización hasta entrega. Nuestro equipo te ayudará a elegir medidas, diseño y tipo de producto según tu necesidad, siempre con profesionalismo y enfoque estudiantil.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="prev-btn" aria-label="Anterior">&lt;</button>
+    <button class="next-btn" aria-label="Siguiente">&gt;</button>
+
+    <div class="slider-dots"></div>
+  </div>
+
+  <section class="proceso-pedido" data-aos="fade-up" id="como-pedir">
+    <h2>¿Cómo hacer tu pedido?</h2>
+    <p class="proceso-subtitle">Sigue estos sencillos pasos para realizar tu pedido de manera segura y ordenada</p>
+    
+    <div class="pasos-container">
+      <div class="paso" data-aos="fade-up" data-aos-delay="100">
+        <div class="paso-numero">1</div>
+        <div class="paso-icon">📋</div>
+        <h3>Genera tu Nota de Cobro</h3>
+        <p>Selecciona el producto que deseas, completa tus datos personales y genera tu nota de cobro oficial con el precio total.</p>
+        <div class="paso-highlight">
+          <i class="fas fa-download"></i>
+          <span>Descarga el archivo PDF</span>
+        </div>
+      </div>
+
+      <div class="paso" data-aos="fade-up" data-aos-delay="200">
+        <div class="paso-numero">2</div>
+        <div class="paso-icon">🖨️</div>
+        <h3>Imprime y Firma</h3>
+        <p>Imprime tu nota de cobro y firma en el espacio designado. Esta será tu comprobante oficial de solicitud.</p>
+        <div class="paso-highlight">
+          <i class="fas fa-signature"></i>
+          <span>Firma requerida</span>
+        </div>
+      </div>
+
+      <div class="paso" data-aos="fade-up" data-aos-delay="300">
+        <div class="paso-numero">3</div>
+        <div class="paso-icon">💰</div>
+        <h3>Realiza el Pago</h3>
+        <p>Ve a caja de la universidad con tu nota firmada y realiza el pago del monto total. Guarda tu comprobante de pago.</p>
+        <div class="paso-highlight">
+          <i class="fas fa-receipt"></i>
+          <span>Conserva tu comprobante</span>
+        </div>
+      </div>
+
+      <div class="paso" data-aos="fade-up" data-aos-delay="400">
+        <div class="paso-numero">4</div>
+        <div class="paso-icon">🎨</div>
+        <h3>Envía tu Diseño</h3>
+        <p>Usa el botón "Hacer pedido" para enviar tu diseño/imagen junto con el comprobante de pago escaneado.</p>
+        <div class="paso-highlight">
+          <i class="fas fa-upload"></i>
+          <span>Sube imagen + comprobante</span>
+        </div>
+      </div>
+
+      <div class="paso" data-aos="fade-up" data-aos-delay="500">
+        <div class="paso-numero">5</div>
+        <div class="paso-icon">✅</div>
+        <h3>¡Listo!</h3>
+        <p>Recibirás confirmación de tu pedido y te notificaremos cuando esté listo para recoger.</p>
+        <div class="paso-highlight">
+          <i class="fas fa-bell"></i>
+          <span>Te avisaremos cuando esté listo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proceso-importante" data-aos="fade-up" data-aos-delay="600">
+      <div class="importante-icon">⚠️</div>
+      <div class="importante-content">
+        <h4>Importante:</h4>
+        <ul>
+          <li><strong>Sin comprobante de pago no se procesa el pedido</strong></li>
+          <li>La nota de cobro debe estar firmada</li>
+          <li>Guarda tu folio para seguimiento</li>
+          <li>Revisa que tus datos sean correctos antes de descargar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-card" data-aos="fade-up" id="seccion-lonas">
+    <div class="product-gallery">
+      <div class="product-video-container">
+        <video controls width="100%" height="100%" muted autoplay loop playsinline preload="metadata" style="border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.10); background:#fff;">
+          <source src="video/Lona.mp4" type="video/mp4">
+          Tu navegador no soporta el video.
+        </video>
+      </div>
+    </div>
+    <div class="product-info" data-aos="fade-up">
+      <h2 class="product-title">Lona</h2>
+      <p class="product-desc">
+        Lona personalizada para eventos, publicidad o decoración. Calidad profesional y resistente a exteriores.
+      </p>
+      <div class="product-actions">
+        <div class="main-buttons">
+          <a href="nota_lonas.html">
+            <button class="note-btn" type="button">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <span class="btn-text">
+                <strong>1. Hacer nota</strong>
+                <small>Genera tu cotización oficial</small>
+              </span>
+            </button>
+          </a>
+          <a href="https://forms.gle/ogJqwBavQus3jLbL6" data-order-link target="_blank" rel="noopener">
+            <button class="order-btn" type="button">
+              <i class="fas fa-upload"></i>
+              <span class="btn-text">
+                <strong>2. Hacer pedido</strong>
+                <small>Sube diseño + comprobante</small>
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="product-card" data-aos="fade-up" data-aos-delay="100">
+    <div class="product-gallery">
+      <div class="product-carousel" id="carousel-tazas">
+        <div class="product-slide active" style="background-image: url('img/Tazas/Taza1.png');"></div>
+        <div class="product-slide" style="background-image: url('img/Tazas/Taza2.png');"></div>
+        <div class="product-slide" style="background-image: url('img/Tazas/Taza3.png');"></div>
+      </div>
+      <div class="product-carousel-buttons">
+        <button type="button" onclick="prevProductSlide()">❮</button>
+        <button type="button" onclick="nextProductSlide()">❯</button>
+      </div>
+      <div class="product-indicators" id="productIndicators"></div>
+    </div>
+    <div class="product-info">
+      <h2 class="product-title">Taza</h2>
+      <p class="product-desc">Taza personalizada con tu nombre, logo o diseño favorito. Ideal para regalar o para tu día a día.</p>
+      <div class="product-actions">
+        <div class="main-buttons">
+          <a href="nota_tazas.html">
+            <button class="note-btn" type="button">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <span class="btn-text">
+                <strong>1. Hacer nota</strong>
+                <small>Genera tu cotización oficial</small>
+              </span>
+            </button>
+          </a>
+          <a href="https://forms.gle/ogJqwBavQus3jLbL6" data-order-link target="_blank" rel="noopener">
+            <button class="order-btn" type="button">
+              <i class="fas fa-upload"></i>
+              <span class="btn-text">
+                <strong>2. Hacer pedido</strong>
+                <small>Sube diseño + comprobante</small>
+              </span>
+            </button>
+          </a>
+        </div>
+        <button class="ar-btn" type="button" onclick="openARViewerTazas()">
+          <i class="fas fa-cube"></i>
+          <span class="btn-text">
+            <strong>Ver en 3D</strong>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-card" data-aos="fade-up" data-aos-delay="200">
+    <div class="product-gallery">
+      <div class="product-carousel" id="carousel-playeras">
+        <div class="product-slide active" style="background-image: url('img/Playeras/Playera1.jpg');"></div>
+        <div class="product-slide" style="background-image: url('img/Playeras/playera2.jpg');"></div>
+      </div>
+      <div class="product-carousel-buttons">
+        <button type="button" onclick="prevProductSlide2()">❮</button>
+        <button type="button" onclick="nextProductSlide2()">❯</button>
+      </div>
+      <div class="product-indicators" id="productIndicators2"></div>
+    </div>
+    <div class="product-info">
+      <h2 class="product-title">Playera</h2>
+      <p class="product-desc">Playera personalizada con tu diseño, color y talla favorita. Perfecta para eventos, regalos o uso diario.</p>
+      <div class="product-actions">
+        <div class="main-buttons">
+          <a href="nota_playeras.html">
+            <button class="note-btn" type="button">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <span class="btn-text">
+                <strong>1. Hacer nota</strong>
+                <small>Genera tu cotización oficial</small>
+              </span>
+            </button>
+          </a>
+          <a href="https://forms.gle/ogJqwBavQus3jLbL6" data-order-link target="_blank" rel="noopener">
+            <button class="order-btn" type="button">
+              <i class="fas fa-upload"></i>
+              <span class="btn-text">
+                <strong>2. Hacer pedido</strong>
+                <small>Sube diseño + comprobante</small>
+              </span>
+            </button>
+          </a>
+        </div>
+        <button class="ar-btn" type="button" onclick="openARViewer()">
+          <i class="fas fa-cube"></i>
+          <span class="btn-text">
+            <strong>Ver en 3D</strong>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-card" data-aos="fade-up" data-aos-delay="300">
+    <div class="product-gallery">
+      <div class="product-carousel" id="carousel-gorras">
+        <div class="product-slide active" style="background-image: url('img/Gorras/GorraA1.png');"></div>
+        <div class="product-slide" style="background-image: url('img/Gorras/GorraA2.png');"></div>
+        <div class="product-slide" style="background-image: url('img/Gorras/GorraAz1.jpg');"></div>
+        <div class="product-slide" style="background-image: url('img/Gorras/GorraAz2.jpg');"></div>
+        <div class="product-slide" style="background-image: url('img/Gorras/GorraR1.jpg');"></div>
+        <div class="product-slide" style="background-image: url('img/Gorras/GorraR2.jpg');"></div>
+      </div>
+      <div class="product-carousel-buttons">
+        <button type="button" onclick="prevProductSlide3()">❮</button>
+        <button type="button" onclick="nextProductSlide3()">❯</button>
+      </div>
+      <div class="product-indicators" id="productIndicators3"></div>
+    </div>
+    <div class="product-info">
+      <h2 class="product-title">Gorra</h2>
+      <p class="product-desc">
+        Gorra personalizada con tu diseño, color y estilo favorito. Perfecta para eventos, promociones o uso diario.
+      </p>
+      <div class="product-actions">
+        <div class="main-buttons">
+          <a href="nota_gorras.html">
+            <button class="note-btn" type="button">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <span class="btn-text">
+                <strong>1. Hacer nota</strong>
+                <small>Genera tu cotización oficial</small>
+              </span>
+            </button>
+          </a>
+          <a href="https://forms.gle/ogJqwBavQus3jLbL6" data-order-link target="_blank" rel="noopener">
+            <button class="order-btn" type="button">
+              <i class="fas fa-upload"></i>
+              <span class="btn-text">
+                <strong>2. Hacer pedido</strong>
+                <small>Sube diseño + comprobante</small>
+              </span>
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="nosotros-section" data-aos="fade-up">
+    <h2>¿Quiénes somos?</h2>
+    <div class="logos-container">
+      <img src="img/logos/UTP.png" alt="Logo UTP" class="logo-nosotros">
+      <img src="img/logos/LOBO.png" alt="Logo LOBO" class="logo-nosotros">
+    </div>
+    <p>
+      El <strong>Laboratorio de Mercadotecnia de la Universidad Tecnológica de Parral (UTP)</strong> es un espacio académico y creativo donde convergen el aprendizaje práctico, el desarrollo profesional y el emprendimiento universitario. Forma parte del compromiso de la UTP por ofrecer experiencias reales que preparen a los estudiantes para enfrentar los retos del mundo laboral.
+    </p>
+    <p>
+      Este proyecto fue desarrollado por alumnos de la carrera de <strong>Gestión de Negocios y Proyectos</strong>, como una solución digital para facilitar la venta, promoción y gestión de los productos institucionales, así como el proceso de cotización de artículos personalizados. La plataforma permite generar notas de pago oficiales, cotizar servicios y realizar seguimiento de pedidos con un sistema claro, ordenado y visualmente atractivo.
+    </p>
+    <p>
+      En el Laboratorio de Mercadotecnia aplicamos lo aprendido en el aula con herramientas digitales reales, promoviendo el trabajo en equipo, la innovación y la identidad institucional. Este sitio web no solo representa una herramienta de gestión, sino también el reflejo del talento, la dedicación y la visión de nuestros estudiantes.
+    </p>
+    <p>
+      Si estás buscando una universidad donde puedas crecer profesionalmente, desarrollar tus ideas y participar en proyectos reales como este, <strong>la Universidad Tecnológica de Parral es para ti</strong>. Con carreras modernas, docentes comprometidos y una sólida formación práctica, la UTP es una institución que forma líderes preparados para transformar su entorno.
+    </p>
+    <p>
+      <strong>¡Sé parte de la UTP y construye tu futuro con nosotros!</strong>
+    </p>
+    
+    <div class="social-icons">
+      <a href="https://www.tiktok.com" target="_blank" rel="noopener" class="social-icon tiktok">TikTok</a>
+      <a href="https://www.instagram.com/proyectosutp/" target="_blank" rel="noopener" class="social-icon instagram">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61556091982393" target="_blank" rel="noopener" class="social-icon facebook">Facebook</a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer-utp" id="footer-utp" data-aos="fade-up" data-aos-delay="300">
+    <div class="footer-content">
+      <img src="img/logos/UTP.png" alt="UTP Logo" class="footer-logo">
+      <div class="footer-info">
+        <h3>Universidad Tecnológica de Parral</h3>
+        <p>Av. Niños Héroes #1213, Col. Centro, C.P. 33800, Hidalgo del Parral, Chihuahua, México</p>
+        <p>Tel: (627) 522 4300 | <a href="mailto:contacto@utparral.edu.mx">contacto@utparral.edu.mx</a></p>
+        <p>Sitio web: <a href="https://www.utparral.edu.mx" target="_blank" rel="noopener">www.utparral.edu.mx</a></p>
+        <p class="autor">Laboratorio de Mercadotecnia UTP</p>
+      </div>
+      <div class="footer-map">
+        <iframe
+          src="https://www.google.com/maps?q=Universidad+Tecnológica+de+Parral,+Av.+Niños+Héroes+1213,+Centro,+33800+Hidalgo+del+Parral,+Chih.,+México&output=embed"
+          width="350"
+          height="220"
+          style="border:0; border-radius:12px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Universidad Tecnológica de Parral">
+        </iframe>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Universidad Tecnológica de Parral. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- Chatbot -->
+  <div id="chatbot-overlay" class="chatbot-overlay"></div>
+  
+  <div class="chatbot-button-container">
+    <div class="chatbot-label">¿Necesitas ayuda?</div>
+    <button id="chatbot-button" class="chatbot-button" type="button" aria-label="Abrir asistente virtual">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+  </div>
+
+  <div id="chatbot-container" class="chatbot-container hidden">
+    <div class="chatbot-header">
+      <div class="chatbot-header-info">
+        <i class="fas fa-robot"></i>
+        <div>
+          <h3>Asistente UTP</h3>
+          <small>Laboratorio de Mercadotecnia</small>
+        </div>
+      </div>
+      <button id="close-chatbot" type="button" aria-label="Cerrar asistente">✕</button>
+    </div>
+    <div id="chatbot-body" class="chatbot-body">
+      <!-- El contenido se genera dinámicamente con JavaScript -->
+    </div>
+    <div class="chatbot-footer">
+      <a href="https://forms.gle/ogJqwBavQus3jLbL6" data-order-link class="contact-button" target="_blank" rel="noopener">
+        <i class="fas fa-paper-plane"></i> Hacer Pedido
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal AR/3D - Playeras -->
+  <div id="ar-modal" class="ar-modal hidden">
+    <div class="ar-modal-header">
+      <div class="ar-header-info">
+        <i class="fas fa-cube"></i>
+        <div>
+          <h3>Vista 3D Interactiva - Playera UTP</h3>
+          <small>Gira el modelo 360° y prueba distintos colores</small>
+        </div>
+      </div>
+      <button id="close-ar" class="close-ar-btn" type="button" aria-label="Cerrar visor 3D">✕</button>
+    </div>
+    <div class="ar-instructions">
+      <p><i class="fas fa-mobile-alt"></i> Táctil: Arrastra y pellizca para zoom | <i class="fas fa-desktop"></i> Escritorio: Arrastra con el mouse y usa la rueda</p>
+    </div>
+    <div id="ar-viewer-container">
+      <!-- El contenido 3D se cargará aquí dinámicamente -->
+    </div>
+  </div>
+
+  <!-- Modal AR/3D - Tazas -->
+  <div id="ar-modal-tazas" class="ar-modal hidden">
+    <div class="ar-modal-header">
+      <div class="ar-header-info">
+        <i class="fas fa-cube"></i>
+        <div>
+          <h3>Vista 3D Interactiva - Taza UTP</h3>
+          <small>Visualiza la taza institucional en 360° (11 oz y 15 oz)</small>
+        </div>
+      </div>
+      <button id="close-ar-tazas" class="close-ar-btn" type="button" aria-label="Cerrar visor 3D">✕</button>
+    </div>
+    <div class="ar-instructions">
+      <p><i class="fas fa-mobile-alt"></i> Táctil: Arrastra y pellizca para zoom | <i class="fas fa-desktop"></i> Escritorio: Arrastra con el mouse y usa la rueda</p>
+    </div>
+    <div id="ar-viewer-container-tazas">
+      <!-- El contenido 3D se cargará aquí dinámicamente -->
+    </div>
+  </div>
+
+  <script src="config.js?v=2"></script>
+  <script src="ar-viewer-3d.js?v=2"></script>
+  <script src="script.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 700,
+      easing: 'ease-in-out',
+      once: true  
+    });
+  </script>
+</body>
+</html>
